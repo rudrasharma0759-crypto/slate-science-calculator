@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Calculator architecture
+- Keep evaluation in the pure client-safe `src/lib/calculator.ts` recursive-descent parser; never use eval, so invalid expressions remain safe and testable.
+- Keep calculation history session-scoped in React state and capped at ten entries; this standalone calculator requires no accounts or remote storage.
+- Use semantic dark palette tokens in `src/styles.css`; all calculator surfaces and controls inherit the shared visual system.
+- Use Radix dialogs for history and shortcuts so focus trapping, Escape dismissal, and focus restoration remain accessible.
